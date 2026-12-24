@@ -20,6 +20,23 @@ export type Fact = {
 
 export type ScopeRow = { user_id: string; agent_id: string; namespace: string; applied_seq: number };
 
+export type SearchHit = {
+  kind: "fact" | "episode";
+  id: string;
+  text: string;
+  score: number;
+  status: string | null;
+  predicate: string | null;
+};
+
+export type ContextResult = {
+  text: string;
+  facts_used: string[];
+  token_count: number;
+  freshness: Freshness;
+  debug: Array<Record<string, unknown>>;
+};
+
 export type GraphNode = {
   id: string;
   kind: string;
@@ -89,7 +106,7 @@ export const api = {
       `/v1/history?user_id=${encodeURIComponent(user_id)}${predicate ? `&predicate=${encodeURIComponent(predicate)}` : ""}`,
     ),
   search: (user_id: string, query: string) =>
-    req<{ hits: Array<Record<string, unknown>>; freshness: Freshness; debug: Array<Record<string, unknown>> }>(
+    req<{ hits: SearchHit[]; freshness: Freshness; debug: Array<Record<string, unknown>> }>(
       `/v1/search?user_id=${encodeURIComponent(user_id)}&query=${encodeURIComponent(query)}`,
     ),
   graph: (user_id: string) => req<Graph>(`/v1/graph?user_id=${encodeURIComponent(user_id)}`),
@@ -106,7 +123,7 @@ export const api = {
       body: JSON.stringify({ user_id, text, wait: false }),
     }),
   context: (user_id: string, query: string, include_history = false) =>
-    req<Record<string, unknown>>("/v1/context", {
+    req<ContextResult>("/v1/context", {
       method: "POST",
       body: JSON.stringify({ user_id, query, include_history }),
     }),

@@ -51,6 +51,8 @@ table.facts .col-attempts { width: 5rem; }
 table.facts .col-job-actions { width: 14rem; white-space: nowrap; }
 table.facts.jobs .col-object { font-weight: 400; }
 table.facts .col-when { width: 11rem; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+table.facts .col-score { width: 5.5rem; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+table.facts .col-text { width: auto; word-break: break-word; }
 .table-wrap-lanes { max-height: 22rem; }
 .table-wrap-lanes tbody tr { cursor: pointer; }
 .table-wrap-lanes tbody tr:hover td { background: #1a1d26; }
